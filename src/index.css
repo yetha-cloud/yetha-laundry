@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark font-sans antialiased transition-colors duration-300;
+}
+
+::selection {
+  @apply bg-accent/40;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-primary/20 dark:bg-white/10 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary/40 dark:bg-white/20; }
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #F4B400;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Signature element: laundry-ticket stub ----
+   A perforated card edge with side notches, evoking a real
+   laundromat drop-off ticket. Used for the order summary and
+   confirmation receipt so the "paper trail" of an order feels
+   tactile, not just another rounded card. */
+.ticket {
+  position: relative;
+  isolation: isolate;
+}
+.ticket::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: var(--tear-top, 50%);
+  height: 0;
+  border-top: 2px dashed rgba(11, 61, 145, 0.22);
+  z-index: 1;
+}
+.dark .ticket::before {
+  border-top-color: rgba(231, 236, 247, 0.16);
+}
+.ticket::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: var(--tear-top, 50%);
+  height: 20px;
+  transform: translateY(-10px);
+  background-image:
+    radial-gradient(circle 10px at 0 10px, transparent 10px, transparent 10px),
+    radial-gradient(circle 10px at 100% 10px, transparent 10px, transparent 10px);
+  z-index: 0;
+  pointer-events: none;
+}
+.ticket-notch-l, .ticket-notch-r {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #F8F9FA;
+  top: var(--tear-top, 50%);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.dark .ticket-notch-l, .dark .ticket-notch-r { background: #0B1220; }
+.ticket-notch-l { left: -10px; }
+.ticket-notch-r { right: -10px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-noise {
+  background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(90deg, #F4B400, #FFCB3D);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg, rgba(244,180,0,0) 0%, rgba(244,180,0,0.5) 50%, rgba(244,180,0,0) 100%);
+  background-size: 200% 100%;
+}
